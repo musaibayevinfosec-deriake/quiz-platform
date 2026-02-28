@@ -1,4 +1,5 @@
-import { DEFAULT_QUIZZES, Quiz } from "./mockQuizzes";
+import { DEFAULT_QUIZZES, Quiz as QuizType } from "./mockQuizzes";
+const quizzes: QuizType[] = [];
 
 const KEY = "quizzes";
 
