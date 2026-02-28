@@ -1,0 +1,102 @@
+.root {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1000px 700px at 20% 10%, rgba(139, 92, 246, 0.24), transparent 60%),
+    radial-gradient(900px 700px at 80% 20%, rgba(192, 132, 252, 0.18), transparent 55%),
+    radial-gradient(900px 700px at 60% 90%, rgba(147, 51, 234, 0.16), transparent 55%),
+    url("/auth-bg.png");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05) contrast(1.02);
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.header, .main, .footer {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  padding: 18px 22px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(28, 19, 51, 0.55);
+  border: 1px solid rgba(46, 35, 80, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  border-radius: 10px;
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.25);
+}
+
+.brandText {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+
+.container {
+  width: 100%;
+  max-width: 520px;
+}
+
+.footer {
+  padding: 14px 22px;
+}
+
+.footerText {
+  font-size: 12px;
+  color: rgba(184, 169, 230, 0.75);
+}
+
+.main{
+  /* əvvəl center edirdinsə: onu söndürürük */
+  min-height: calc(100vh - 72px);
+  display: grid;
+
+  /* ✅ burası əsas fix */
+  justify-items: center;  /* üfüqi mərkəz */
+  align-items: start;     /* şaquli: yuxarıdan başla */
+
+  padding: 46px 16px 40px; /* ✅ login blokunu yuxarı yaxınlaşdırır */
+}
+
+.header{
+  height: 72px;
+  display:flex;
+  align-items:center;
+}
+.footer{
+  height: var(--public-footer-h, 0px);
+}
+.root{
+  min-height: 100dvh;     /* 100vh yox, mobil scroll bug-ları üçün 100dvh */
+  overflow: hidden;       /* ✅ scroll-u bağlayır */
+}
+.main{
+  height: calc(100dvh - 72px); /* header = 72px */
+  overflow: hidden;           /* ✅ iç scroll da olmasın */
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: 46px 16px 0;       /* bottom padding-i 0 et ki, scroll yaratmasın */
+}
