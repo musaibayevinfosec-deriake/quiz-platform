@@ -69,7 +69,7 @@ export default function QuizSolvePage() {
     if (!total) return;
     const t = setInterval(() => {
       setSecondsLeft((s) => (s > 0 ? s - 1 : 0));
-    }, 1000);
+    }, 2000);
     return () => clearInterval(t);
   }, [total]);
 
